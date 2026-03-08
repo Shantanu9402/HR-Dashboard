@@ -1,0 +1,70 @@
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+  align-items: stretch; /* ensures equal height across rows */
+}
+
+.kpi-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;              /* flex layout inside card */
+  flex-direction: column;     /* stack content vertically */
+  justify-content: space-between; /* spread content evenly */
+  height: 100%;               /* stretch to full grid cell height */
+}
+
+.kpi-card:hover {
+  background-color: #d7e2b5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.kpi-card.alert {
+  border-left: 4px solid #ef4444;
+}
+
+.kpi-label {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.kpi-subtitle {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 12px;
+}
+
+.kpi-trend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.kpi-trend .positive {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.kpi-trend .negative {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.trend-label {
+  color: #9ca3af;
+}

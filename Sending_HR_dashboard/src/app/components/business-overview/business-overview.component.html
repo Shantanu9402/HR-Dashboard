@@ -1,0 +1,162 @@
+<div class="business-overview">
+  <div class="page-header">
+    <h1>Business HR Insights</h1>
+    <p class="subtitle">Tracking nominations, attendance, and trends for {{selectedLOB()}}</p>
+  </div>
+  <div class="filter-container">
+    <div class="filter-row three-inline">
+      <!-- Year Selector -->
+      <div class="filter-group">
+        <label for="yearSelect">Year</label>
+        <select id="yearSelect" [(ngModel)]="selectedYear">
+          <option value="2025">2025</option>
+          <!-- <option value="2026">2026</option> -->
+        </select>
+      </div>
+
+      <!-- Month Selector -->
+      <div class="filter-group">
+        <label for="monthSelect">Month</label>
+        <select id="monthSelect" [(ngModel)]="selectedMonth">
+          <option *ngFor="let month of months" [value]="month">{{month}}</option>
+        </select>
+      </div>
+
+      <!-- Search Button -->
+      <div class="filter-group align-bottom">
+        <label>&nbsp;</label>
+        <button class="btn-search" (click)="onSearch()">Search</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="kpi-grid">
+    <app-kpi-card label="Total Nominations" [value]="kpiData.totalNominations" [trend]="kpiData.monthGrowth">
+    </app-kpi-card>
+
+    <app-kpi-card label="Actual Attendance" [value]="kpiData.actualAttendance"
+      [subtitle]="(kpiData.totalNominations > 0 ? Math.round((kpiData.actualAttendance / kpiData.totalNominations) * 100) : 0) + '% completion'">
+    </app-kpi-card>
+
+    <app-kpi-card id="No-show-text" label="No-Show Rate" [value]="kpiData.noShowRate + '%'" subtitle="Target: < 10%"
+      [isAlert]="kpiData.noShowRate > 10">
+    </app-kpi-card>
+
+  </div>
+
+  <div class="content-grid">
+    <div class="card calendar-card">
+      <h2>Training Calendar & Enrollment Deadlines</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Program Name</th>
+              <th>Enrolled</th>
+              <th>Starting Date</th>
+              <th>Closing Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let calendar of filteredCalendars">
+              <td>{{calendar.courseName}}</td>
+              <td>{{calendar.enrolled || 0}}</td>
+              <td>{{calendar.startDate}}</td>
+              <td>{{calendar.endDate}}</td>
+              <td>
+                <button class="btn-view" (click)="openPopup(calendar)">
+                  View
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card export-card">
+    <h2>Export Enrollment Data</h2>
+    <p class="export-description">Apply filters and download enrollment data in CSV format</p>
+
+    <div class="export-filters">
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>Month</label>
+          <select [(ngModel)]="selectedMonth">
+            <option value="">All Months</option>
+            <option value="January">January</option>
+            <option value="February">February</option>
+            <option value="March">March</option>
+            <option value="April">April</option>
+            <option value="May">May</option>
+            <option value="June">June</option>
+            <option value="July">July</option>
+            <option value="August">August</option>
+            <option value="September">September</option>
+            <option value="October">October</option>
+            <option value="November">November</option>
+            <option value="December">December</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Year</label>
+          <input type="number" [(ngModel)]="exportFilters.year" value="2025" readonly>
+        </div>
+
+        <div class="filter-group">
+          <label>Program</label>
+          <select [(ngModel)]="exportFilters.program">
+            <option value="">All Programs</option>
+            <option *ngFor="let program of availablePrograms" [value]="program">{{program}}</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Grade</label>
+          <select [(ngModel)]="exportFilters.grade">
+            <option value="">All Grades</option>
+            <option *ngFor="let grade of availableGrades" [value]="grade">{{grade}}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-export" (click)="exportData()" [disabled]="loading">
+      {{loading ? 'Exporting...' : 'Export CSV'}}
+    </button>
+  </div>
+</div>
+
+
+
+<!-- Popup Modal -->
+<div class="popup-overlay" *ngIf="showPopup">
+  <div class="popup-card">
+    <button class="btn-close" (click)="closePopup()">✕</button>
+    <h3>Enrolled Employees ({{selectedLOB()}})</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Associate ID</th>
+          <th>Name</th>
+          <th>Gender</th>
+          <th>Grade</th>
+          <th>Mode</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of popupEmployees">
+          <td>{{emp.associateId}}</td>
+          <td>{{emp.associateName}}</td>
+          <td>{{emp.gender}}</td>
+          <td>{{emp.associateGrade}}</td>
+          <td>{{emp.associateMode}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

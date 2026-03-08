@@ -1,0 +1,17 @@
+<div class="kpi-card" [class.alert]="isAlert">
+  <div class="kpi-label">{{label}}</div>
+  <div 
+    class="kpi-value" 
+    
+    [class.positive]="!isAlert" 
+    [class.negative]="isAlert">
+    {{value}}
+  </div>
+  <div class="kpi-subtitle" *ngIf="subtitle">{{subtitle}}</div>
+  <div class="kpi-trend" *ngIf="trend">
+    <span [class.positive]="trend > 0" [class.negative]="trend < 0">
+      {{trend > 0 ? '↑' : '↓'}} {{Math.abs(trend)}}%
+    </span>
+    <span class="trend-label">vs last month</span>
+  </div>
+</div>

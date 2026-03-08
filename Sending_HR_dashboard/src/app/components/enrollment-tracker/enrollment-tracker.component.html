@@ -1,0 +1,87 @@
+<div class="enrollment-tracker">
+  <div class="page-header">
+    <h1>Enrollment Tracker</h1>
+    <p class="subtitle">Monitor enrollment trends and coverage for {{selectedLOB()}}</p>
+  </div>
+
+  <div class="filter-container">
+    <div class="filter-row three-inline">
+      <div class="filter-group">
+        <label for="yearSelect">Year</label>
+        <select id="yearSelect" [(ngModel)]="selectedYear" (change)="loadData()">
+          <option value="2025">2025</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="monthSelect">Month</label>
+        <select id="monthSelect" [(ngModel)]="selectedMonth" (change)="loadData()">
+          <option *ngFor="let month of months" [value]="month">{{month}}</option>
+        </select>
+      </div>
+
+      <div class="filter-group align-bottom">
+        <label>&nbsp;</label>
+        <button class="btn-search" (click)="loadData()">Refresh</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <app-kpi-card label="Nominations - {{selectedYear}}" [value]="kpiData.nominationsYear">
+    </app-kpi-card>
+
+    <app-kpi-card label="Nominations - {{selectedMonth}}" [value]="kpiData.nominationsMonth">
+    </app-kpi-card>
+  </div>
+
+  <div class="card">
+    <h2>Learning Coverage Meter</h2>
+    <p class="coverage-subtitle">Employee participation in learning programs</p>
+
+    <div class="coverage-visual">
+      <div class="coverage-item">
+        <div class="coverage-label">Learning Coverage</div>
+        <div class="coverage-bar">
+          <div class="coverage-fill enrolled" [style.width.%]="coverageData.enrolled">
+            {{coverageData.enrolled}}%
+          </div>
+        </div>
+        <span>{{coverageData.enrolled}}% employees enrolled</span>
+      </div>
+
+      <div class="coverage-item">
+        <div class="coverage-label">Never Enrolled</div>
+        <div class="coverage-bar">
+          <div class="coverage-fill never-enrolled" [style.width.%]="coverageData.neverEnrolled">
+            {{coverageData.neverEnrolled}}
+          </div>
+        </div>
+
+        <span>{{coverageData.neverEnrolled}}% employees never enrolled</span>
+
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-header">
+        <h3>Monthly Enrollment Trends</h3>
+      </div>
+      <div class="chart-body">
+        <canvas id="monthlyTrendChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="chart-header">
+        <h3>Enrollment by Grade For Month</h3>
+      </div>
+
+      <div class="chart-scroll-container">
+        <div class="chart-wrapper">
+          <canvas id="gradeEnrollmentChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

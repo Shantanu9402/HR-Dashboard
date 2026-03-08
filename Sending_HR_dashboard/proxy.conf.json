@@ -1,0 +1,20 @@
+{
+  "/tca-course-service-edith": {
+    "target": "http://172.16.110.51:8762",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/tca-calendar-service-edith": {
+    "target": "http://172.16.110.51:8762",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/tca-enrollment-mis-service-edith": {
+    "target": "http://172.16.110.51:8762",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

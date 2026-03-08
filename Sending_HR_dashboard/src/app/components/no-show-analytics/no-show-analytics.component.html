@@ -1,0 +1,97 @@
+<div class="no-show-analytics">
+  <div class="page-header">
+    <h1>No-Show Analytics</h1>
+    <p class="subtitle">Track and analyze no-show trends for {{selectedLOB()}}</p>
+  </div>
+
+  <div class="kpi-grid">
+    <app-kpi-card
+      label="No-Show Rate - Current Year"
+      [value]="kpiData.noShowRateYear + '%'"
+      [subtitle]="kpiData.noShowCountYear + ' Total No-Shows'"
+      [isAlert]="kpiData.noShowRateYear > 10">
+    </app-kpi-card>
+
+    <app-kpi-card
+      label="No-Show Rate - Current Month"
+      [value]="kpiData.noShowRateMonth + '%'"
+      [subtitle]="kpiData.noShowCountMonth + ' No-Shows in ' + selectedMonth"
+      [isAlert]="kpiData.noShowRateMonth > 10">
+    </app-kpi-card>
+
+    <div class="kpi-card month-selector">
+      <div class="kpi-label">Select Month</div>
+      <select [(ngModel)]="selectedMonth" (change)="onMonthChange()" class="month-dropdown">
+        <option *ngFor="let month of availableMonths" [value]="month">{{month}}</option>
+      </select>
+    </div>
+
+    <app-kpi-card
+      label="Target Rate"
+      [value]="kpiData.targetRate + '%'"
+      subtitle="Organization goal">
+    </app-kpi-card>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card chart-card">
+      <h2>Monthly No-Show Trend</h2>
+      <div class="chart-container">
+        <canvas id="monthlyTrendChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card comparison-card">
+      <h2>Product-Wise No-Show Comparison</h2>
+      <div class="department-bars">
+        <div *ngFor="let dept of departmentComparison" class="dept-item">
+          <div class="dept-label">{{dept.department}}</div>
+          <div class="dept-bar-wrapper">
+            <div
+              class="dept-bar"
+              [class]="getColorClass(dept.rate)"
+              [style.width.%]="dept.rate * 3">
+            </div>
+            <span class="dept-value">{{dept.rate}}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="card chart-card">
+      <h2>Course-wise No-Show ({{selectedMonth}})</h2>
+      <div class="chart-container">
+        <canvas id="courseNoShowChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card recurring-card">
+      <h2>Recurring No-Show Participants</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Employee Name</th>
+              <th>Department</th>
+              <th>Course</th>
+              <th>No. of No-Shows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of recurringNoShows">
+              <td>{{record.employeeName}}</td>
+              <td>{{record.department}}</td>
+              <td>{{record.course}}</td>
+              <td class="no-show-count">{{record.noShowCount}}</td>
+            </tr>
+            <tr *ngIf="recurringNoShows.length === 0">
+              <td colspan="4" class="no-data">No recurring no-shows found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
